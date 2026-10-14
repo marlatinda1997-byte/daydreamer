@@ -1,3 +1,5 @@
+
+
 ```html
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -122,38 +124,7 @@
             border-color: var(--primary-accent);
         }
 
-        .card.dragging { opacity: 0.4; }
 
-        .card-actions {
-            position: absolute; right: 20px; top: 20px;
-            display: flex; gap: 8px; opacity: 0; transition: 0.3s;
-            align-items: center;
-        }
-        .card:hover .card-actions { opacity: 1; }
-
-        .drag-handle {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 12px;
-            background: rgba(0,0,0,0.05);
-            cursor: grab;
-            user-select: none;
-            font-size: 14px;
-        }
-        .drag-handle:active {
-            cursor: grabbing;
-        }
-        
-        .btn-action {
-            background: rgba(0,0,0,0.05);
-            border: none; color: var(--text-main); padding: 6px 12px;
-            border-radius: 14px; cursor: pointer; font-size: 11px;
-            font-weight: 500; transition: 0.2s;
-        }
-        .btn-del:hover { background: #ff3b30; color: white; }
 
         .exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
         .exp-title { font-size: 1.4rem; font-weight: 600; }
@@ -172,15 +143,15 @@
         /* 个人信息 */
         .hero { display: flex; gap: 50px; align-items: center; padding: 20px 0; width: 100%; }
         .avatar-container {
-            width: 180px; height: 180px; flex-shrink: 0;
+            width: 220px; height: 220px; flex-shrink: 0;
             border-radius: 50%; background: #fff;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            border: 4px solid #fff; overflow: hidden; cursor: pointer;
+            border: 4px solid #fff; overflow: hidden;
             display: flex; align-items: center; justify-content: center;
             transition: var(--transition-smooth);
         }
         .avatar-container:hover { transform: scale(1.05); }
-        .avatar-container img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
 
         /* 作品集 */
         .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; width: 100%; }
@@ -189,44 +160,7 @@
             justify-content: space-between; padding: 25px; 
         }
 
-        .list-container.drag-over,
-        .portfolio-grid.drag-over { outline: 2px dashed rgba(0,113,227,0.35); }
-
-        /* 管理面板 */
-        .admin-controls {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            padding: 10px 25px; border-radius: 40px;
-            display: flex; align-items: center; gap: 20px;
-            border: 1px solid rgba(0,0,0,0.05);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            z-index: 2000;
-            flex-wrap: wrap;
-        }
-        .text-controls { display: flex; align-items: center; gap: 8px; }
-        .text-controls input {
-            width: 60px;
-            border: 1px solid rgba(0,0,0,0.12);
-            border-radius: 12px;
-            padding: 4px 10px;
-            outline: none;
-        }
-        .text-controls button { font-size: 12px; }
-
-        .btn-plus {
-            background: var(--primary-accent); color: white; border: none;
-            padding: 8px 20px; border-radius: 20px; font-weight: 600;
-            cursor: pointer; font-size: 13px; transition: 0.3s;
-        }
-
-        #status-toast {
-            position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-            background: #1d1d1f; color: white; padding: 6px 16px;
-            border-radius: 20px; font-size: 11px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 3000;
-        }
-
-        @media (max-width: 768px) {
+        /* 作品集 */
             .hero { flex-direction: column; text-align: center; }
             .section-header { font-size: 2.2rem; }
             .nav-links { display: none; }
@@ -257,20 +191,13 @@
     <section id="intro">
         <div class="reveal-content">
             <div class="hero">
-                <div class="avatar-container" onclick="document.getElementById('upload-input').click()">
-                    <img id="avatar-img" src="" alt="冯愉">
-                    <div id="upload-hint" style="text-align: center; color: var(--text-secondary); font-size: 13px;">
-                        <i data-lucide="user" size="32"></i><br>点击上传照片
-                    </div>
-                    <input type="file" id="upload-input" hidden accept="image/*" onchange="processPhoto(this)">
+                <div class="avatar-container">
+                    <img src="assets/images/avatar.jpg" alt="冯愉的头像">
                 </div>
                 <div class="hero-content">
-                    <h1 contenteditable="true" style="font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em;">冯愉</h1>
-                    <p contenteditable="true" style="color: var(--text-secondary); font-size: 1.4rem; font-weight: 500; margin-bottom: 20px;">
-                        香港中文大学 · 社会学研究生候选人
-                    </p>
-                    <div contenteditable="true" style="display: flex; gap: 15px; font-size: 0.9rem; font-weight: 500; color: var(--primary-accent);">
-                        <span>📞 17827300406</span>
+                    <h1 style="font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em;">冯愉</h1>
+                    <div style="display: flex; gap: 15px; font-size: 0.9rem; font-weight: 500; color: var(--primary-accent);">
+                        <span>📞 (+86) 17827300406</span>
                         <span>📧 felicia.von@qq.com</span>
                         <span>💬 FeliciaOuO</span>
                     </div>
@@ -278,17 +205,17 @@
             </div>
             <div class="list-container">
                 <div class="card">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
                     <div class="exp-header"><div class="exp-title">教育背景</div></div>
-                    <div style="margin-top: 15px;">
-                        <p contenteditable="true"><strong>香港中文大学</strong> | 社会学研究 | 2026.09-2027.07</p>
-                        <p contenteditable="true"><strong>华南师范大学</strong> | 网络与新媒体 | 2022.09-2026.07</p>
-                        <p contenteditable="true" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
-                            GPA: 3.96/5.0 | “互联网+”省级二等奖 | 校级优秀学生干部
-                        </p>
+                    <div style="margin-top: 20px;">
+                        <div style="margin-bottom: 16px;">
+                            <p style="font-weight: 600; margin-bottom: 4px;">香港中文大学</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 4px;">社会学研究生 | 2026.09 - 2027.07</p>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <p style="font-weight: 600; margin-bottom: 4px;">华南师范大学</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 4px;">网络与新媒体 · 本科 | 2022.09 - 2026.07</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">GPA: 3.89/5.0 | "互联网+"省级二等奖 | 校级优秀学生干部 | 校级优秀奖学金</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -297,21 +224,62 @@
 
     <section id="intern">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">实习经历</h2>
+            <h2 class="section-header">实习经历</h2>
             <div class="list-container">
                 <div class="card">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
                     <div class="exp-header">
-                        <div class="exp-title" contenteditable="true">网易 - 国际广告产品部</div>
-                        <div class="exp-date" contenteditable="true">2025.07 - 2025.11</div>
+                        <div class="exp-title">安克创新 · 欧洲部门</div>
+                        <div class="exp-date">2026.06 -</div>
                     </div>
-                    <div class="exp-sub" contenteditable="true">海外市场运营实习生</div>
-                    <ul class="bullet-list" contenteditable="true">
-                        <li>成功签约30+本土达人，流程优化使成功率由44%升至92%；</li>
-                        <li>策划并交付第五人格官号视频，最高播放量670w+。</li>
+                    <div class="exp-sub">TikTokshop店铺运营</div>
+                    <ul class="bullet-list">
+                        <li><strong>职责概述：</strong>独立负责 TikTok Shop 西班牙站点从冷启动到增长阶段的店铺经营，0-1搭建全链路闭环营销体系，独立负责并落地Q3“选品-拆解Quota/预算-达人筛选-库存管理-排期发样-效果复盘”的完整业务闭环。</li>
+                        <li><strong>店铺运营：</strong>Q3接手上季度GMV仅€9k的西班牙店铺，1个月内跑通详情页、合规、售后及数据监控闭环，将Q3前两月日均GMV从Q2的€99提升至€1,024（10倍+），Q3 指标达成率203%。</li>
+                        <li><strong>选品策略：</strong>面对ES历史数据缺失、Q2仅完成21%目标的冷启动局面，基于价格带、毛利、库存及市场表现制定分阶段商品策略，以低客单品快速获取销量与曝光，店铺稳定后逐步增加高利润品的占比，推动整体毛利率提升至42%+。</li>
+                        <li><strong>达人运营：</strong>在ES达人资源池近零、市场受众偏好异于 UK 的情况下，自建包含粉丝量、内容垂直度、历史GMV、GPM、履约率等6维达人筛选模型及好视频量化标准，将筛选后达人出单率从20%提升至40%，达人视频贡献全店82% GMV。</li>
+                        <li><strong>AI提效：</strong>将日常多源数据更新流程沉淀为 AI 工作流，将原本需人工下载、透视、计算并录入的步骤压缩为少量文件上传与结果校验，日常数据更新效率提升约 60%–80%。</li>
+                        <li><strong>物流履约：</strong>协调GTM及仓库完成3.5k+件德国→西班牙跨仓调货；应对平台突发物流商切换导致383单无法出库，主动协调平台、物流及仓库完成延期、新渠道配置与取件恢复，最终恢复履约并维持店铺健康分。</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">网易 · 国际广告产品部</div>
+                        <div class="exp-date">2025.07 - 2025.11</div>
+                    </div>
+                    <div class="exp-sub">市场营销</div>
+                    <ul class="bullet-list">
+                        <li><strong>职责概述：</strong>作为网易内部海外营销中心的中台运营，负责游戏及电商客户的海外本地化推广，覆盖达人筛选、KOC资源拓展及项目统筹与交付，协同内外部资源推动日本、欧美等市场的营销项目落地。</li>
+                        <li><strong>流程优化：</strong>为帮助旗舰级手游《逆水寒》在海外市场实现大规模预热，确定4条定制化的达人筛选标准，成功减少了因“音画不符”导致的后期返工次数。</li>
+                        <li><strong>内容本地化：</strong>在审核“中秋节”主题初稿时，发现国内玩家二创素材不合适日本市场的官方账号，存在激怒粉丝的风险，主动提出采用“其乐融融共赏烟花”的和谐画面，以避免社区负面评论。</li>
+                        <li><strong>项目管理：</strong>负责第五人格的tiktok官媒项目，统筹策划、剪辑、商务等多个利益方，提出明确的内容策划方向，及时评估项目进展，协调剪辑的档期并把控视频质量，达成一个月内交付16条视频的目标，爆款视频播放量高达760W+，点赞1.3W。</li>
+                        <li><strong>对外沟通：</strong>在低预算&时间紧迫的情况下，为帮助阿里速卖通在日本市场完成koc推广，主动拓展新的mcn资源，将达人拒绝的原因归类，说服客户更换达人方向并放宽对达人的要求，最终在3个月内超预期交付60+视频。</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">广东广播电视台 · 民生频道</div>
+                        <div class="exp-date">2024.05 - 2024.09</div>
+                    </div>
+                    <div class="exp-sub">用户运营</div>
+                    <ul class="bullet-list">
+                        <li><strong>职责概述：</strong>主导银龄婚恋业务用户增长与活动运营：基于用户研究、内容策划与用户分层策略，策划并执行直播及线下活动，打通从获客到转化的运营闭环，显著提升转化效率。</li>
+                        <li><strong>用户研究：</strong>基于直播间用户互动和1v1深度访谈，梳理银龄群体在择偶标准、情感需求及婚恋焦虑上的需求与痛点，独立提出增粉及活动优化策略，推动账号粉丝增长1w+，并支持线下活动策划与转化。</li>
+                        <li><strong>直播运营：</strong>围绕用户需求策划18条直播预热短视频脚本并输出成片，单场直播创下频道上半年最高播放量。</li>
+                        <li><strong>活动策划：</strong>基于市场调研设计相亲活动主题、互动环节及宣传策略，通过直播预热、社群触达和朋友圈进行多渠道预热与转化，实现 88人付费到场，活动利润率达八成以上。</li>
+                        <li><strong>用户分层：</strong>搭建并维护万人嘉宾库，使用Excel（VLOOKUP等函数）对嘉宾信息进行标签化整理与分层筛选，依据年龄、地区、需求偏好筛选适配嘉宾，支持直播间的嘉宾邀约及线下活动匹配，提升邀约效率与转化效果。</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">美澳石材有限公司 · 外贸部</div>
+                        <div class="exp-date">2023.07 - 2023.09</div>
+                    </div>
+                    <div class="exp-sub">跨境商务运营</div>
+                    <ul class="bullet-list">
+                        <li><strong>市场挖掘：</strong>通过 LinkedIn、Facebook、Google Maps 等渠道挖掘马来西亚潜在经销商，搭建线索库并分类；整理询盘信息清单</li>
+                        <li><strong>展会宣传：</strong>整理中英文宣传物料，配合展会前准备与会后客户信息归档</li>
+                        <li><strong>订单跟进：</strong>协助客户需求确认与订单资料整理，配合工厂与物流节点更新</li>
+                        <li><strong>业务协同：</strong>理解产品供应、客户需求与交付节奏的关系，强化商务运营与跨部门沟通能力</li>
                     </ul>
                 </div>
             </div>
@@ -320,20 +288,40 @@
 
     <section id="practice">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">实践经历</h2>
+            <h2 class="section-header">实践经历</h2>
             <div class="list-container">
                 <div class="card">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
                     <div class="exp-header">
-                        <div class="exp-title" contenteditable="true">酷爱睿思团队</div>
-                        <div class="exp-date" contenteditable="true">2023.10 - 2024.10</div>
+                        <div class="exp-title">AI经营数据分析与自动化工作流搭建</div>
+                        <div class="exp-date">2026.07 - 2026.08</div>
                     </div>
-                    <div class="exp-sub" contenteditable="true">核心企划组 · 运营</div>
-                    <ul class="bullet-list" contenteditable="true">
-                        <li>公众号运营：一年内推动粉丝增长2000+，总阅读量达4.4w+。</li>
+                    <p style="margin-bottom: 12px;">针对TikTok Shop西班牙站GMV、商品、达人及库存等多源经营数据，梳理原始表格字段含义、跨表映射关系与指标计算口径，提炼核心经营指标并设计飞书Dashboard。</p>
+                    <ul class="bullet-list">
+                        <li><strong>AI Skill搭建：</strong>基于企业内部AI平台，通过多轮Prompt迭代，将字段识别、数据清洗、跨表匹配、异常分析及看板更新等业务规则沉淀为可复用的AI Skill，实现上传原始文件并输入简要指令，即可由AI完成数据处理及飞书看板更新。</li>
+                        <li><strong>效果验证与提效：</strong>通过抽样核对、关键指标人工复算及异常反馈持续优化Prompt，保障数据准确性；将人工透视、计算及录入流程简化为AI处理与结果校验，单次数据提炼节省约0.5–2小时，形成团队可复用的数据处理工作流。</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">"互联网+"省级银奖 · 核心成员</div>
+                        <div class="exp-date">2024.06 - 2024.10</div>
+                    </div>
+                    <ul class="bullet-list">
+                        <li><strong>视觉设计：</strong>使用 Photoshop、Canva、PowerPoint 优化项目 PPT 与宣传物料；用 PR、AE 剪辑宣传视频</li>
+                        <li><strong>内容梳理：</strong>参与项目材料结构梳理与表达优化，使用 Napkin 制作数据可视化图表，助力获得省级奖项</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">酷爱睿思团队 · 核心企划组</div>
+                        <div class="exp-date">2023.10 - 2024.10</div>
+                    </div>
+                    <div class="exp-sub">运营</div>
+                    <ul class="bullet-list">
+                        <li><strong>公众号运营：</strong>推动粉丝增长 2000+，总阅读量达 44610+，发布 65 篇推文</li>
+                        <li><strong>内容创作：</strong>独立撰写并发布 3 篇推文，单篇最高浏览量达 7000+；设计 30+ 张活动海报</li>
+                        <li><strong>活动策划：</strong>作为"噪音计划"主持人，策划活动、对接嘉宾、负责宣传，参与人数达 100+ 人次</li>
+                        <li><strong>社群运营：</strong>定期组织 30+ 人线上讨论会议，维系高粘度社群</li>
                     </ul>
                 </div>
             </div>
@@ -342,20 +330,30 @@
 
     <section id="campus">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">校园经历</h2>
+            <h2 class="section-header">校园经历</h2>
             <div class="list-container">
                 <div class="card">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
                     <div class="exp-header">
-                        <div class="exp-title" contenteditable="true">学院融媒体中心</div>
-                        <div class="exp-date" contenteditable="true">2023.10 - 2024.09</div>
+                        <div class="exp-title">学院融媒体中心</div>
+                        <div class="exp-date">2023.10 - 2024.09</div>
                     </div>
-                    <div class="exp-sub" contenteditable="true">负责人</div>
-                    <ul class="bullet-list" contenteditable="true">
-                        <li>主导栏目选题方向，审核30+篇推文，统筹学院大型活动宣传。</li>
+                    <div class="exp-sub">负责人</div>
+                    <ul class="bullet-list">
+                        <li><strong>选题策划：</strong>主导栏目选题方向制定，完成 30+ 篇推文的审核与把控</li>
+                        <li><strong>活动宣传：</strong>参与体育艺术节等大型活动宣传策划，统筹视频拍摄、剪辑与推文</li>
+                        <li><strong>部门协调：</strong>协调 10+ 社团资源，完成学院音乐节、中秋晚会、迎新晚会等大型活动</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">国际商学院</div>
+                        <div class="exp-date">2022.10 - 2023.09</div>
+                    </div>
+                    <div class="exp-sub">年级级委</div>
+                    <ul class="bullet-list">
+                        <li><strong>活动组织：</strong>参与年级大型活动策划与执行，累计组织 10+ 次 300+ 人次参与的活动</li>
+                        <li><strong>活动统筹：</strong>负责人员安排、部门协作、物资采买等工作</li>
+                        <li><strong>沟通协调：</strong>对接教师与行政部门，服务 260+ 名学生</li>
                     </ul>
                 </div>
             </div>
@@ -364,20 +362,29 @@
 
     <section id="research">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">科研经历</h2>
+            <h2 class="section-header">科研经历</h2>
             <div class="list-container">
                 <div class="card">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
                     <div class="exp-header">
-                        <div class="exp-title" contenteditable="true">大学生创业计划竞赛</div>
-                        <div class="exp-date" contenteditable="true">2024.05 - 2024.09</div>
+                        <div class="exp-title">大学生创业计划竞赛</div>
+                        <div class="exp-date">2024.05 - 2024.09</div>
                     </div>
-                    <div class="exp-sub" contenteditable="true">营销负责人</div>
-                    <ul class="bullet-list" contenteditable="true">
-                        <li>负责项目结构梳理与可视化优化，助力获得省级奖项。</li>
+                    <div class="exp-sub">团队营销负责人</div>
+                    <ul class="bullet-list">
+                        <li><strong>营销策划：</strong>基于 PEST 法则分析市场，设计数字化宣传与达人联动方案</li>
+                        <li><strong>视觉策划：</strong>撰写小程序产品需求文档，设计 UI 页面</li>
+                        <li><strong>传播成效：</strong>项目被 30+ 家媒体报道，获评地方示范性品牌项目</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="exp-header">
+                        <div class="exp-title">高层次国际化人才培养创新实践项目</div>
+                        <div class="exp-date">2022.11 - 2024.06</div>
+                    </div>
+                    <div class="exp-sub">学生</div>
+                    <ul class="bullet-list">
+                        <li><strong>全球治理证书：</strong>修完四门全球治理课程并通过考核，获取教育部中外人文交流中心证书</li>
+                        <li><strong>主修课程：</strong>整合营销传播、结构化面试技巧、可持续发展与社会心理健康、全球视角下的性别关系</li>
                     </ul>
                 </div>
             </div>
@@ -386,16 +393,14 @@
 
     <section id="skills">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">技能奖项</h2>
+            <h2 class="section-header">技能特长</h2>
             <div class="list-container">
-                <div class="card" contenteditable="true">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                    </div>
-                    <p style="margin-bottom: 12px;"><strong>语言能力：</strong>雅思 7.0 / CET-6 583 / 粤语(母语)</p>
-                    <p style="margin-bottom: 12px;"><strong>数据分析：</strong>Excel, SQL, Power BI, SPSS</p>
-                    <p><strong>专业工具：</strong>Adobe Ps/Pr/Ae, Figma, AI Prompting</p>
+                <div class="card">
+                    <p style="margin-bottom: 12px;"><strong>语言能力：</strong>雅思 6.5，CET-6 583，粤语母语，法语入门</p>
+                    <p style="margin-bottom: 12px;"><strong>数据分析：</strong>Excel 函数（VLOOKUP 等）、SPSS、Power BI、Tableau</p>
+                    <p style="margin-bottom: 12px;"><strong>AI 工具：</strong>精通 Claude、GPT、Gemini；熟悉 Prompt 设计与 Skill 拆解；熟练使用 Cursor、OpenCode；熟悉 Nano Banana、Sora 等素材生成工具</p>
+                    <p style="margin-bottom: 12px;"><strong>内容创作：</strong>Photoshop、剪映、Premiere Pro、Audition、After Effects、Figma、秀米等；发布的单条视频获 10w+ 互动曝光</p>
+                    <p><strong>新媒体运营：</strong>重度社交用户，熟悉小红书、抖音、Bilibili、Instagram、Discord、Reddit、X 等平台生态与用户偏好</p>
                 </div>
             </div>
         </div>
@@ -403,36 +408,34 @@
 
     <section id="portfolio">
         <div class="reveal-content">
-            <h2 class="section-header" contenteditable="true">作品集附录</h2>
+            <h2 class="section-header">作品集</h2>
             <div class="portfolio-grid list-container">
-                <div class="card portfolio-card" onclick="triggerFileUpload(this)">
-                    <div class="card-actions">
-                        <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                        <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
+                <div class="card portfolio-card" style="background: rgba(255, 255, 255, 0.85); display: flex; flex-direction: column; justify-content: flex-start;">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <i data-lucide="file-pdf" size="40" style="color:var(--primary-accent); margin-right: 12px;"></i>
+                        <div>
+                            <h4 style="margin: 0; font-weight: 600; margin-bottom: 4px;">个人作品集</h4>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Portfolio & Case Studies</p>
+                        </div>
                     </div>
-                    <i data-lucide="file-text" size="40" style="color:var(--primary-accent)"></i>
-                    <div>
-                        <h4 contenteditable="true">个人作品集.pdf</h4>
-                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">点击上传附件</p>
+                    <a href="assets/files/portfolio.pdf" target="_blank" style="display: inline-block; padding: 8px 16px; background: var(--primary-accent); color: white; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 500; margin-top: 8px; transition: 0.3s;">查看作品集 PDF →</a>
+                </div>
+                <div class="card portfolio-card" style="background: rgba(255, 255, 255, 0.85); display: flex; flex-direction: column; justify-content: flex-start;">
+                    <div style="display: flex; align-items: center; margin-bottom: 16px;">
+                        <i data-lucide="file-text" size="40" style="color:var(--primary-accent); margin-right: 12px;"></i>
+                        <div>
+                            <h4 style="margin: 0; font-weight: 600; margin-bottom: 4px;">个人简历</h4>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Resume & CV</p>
+                        </div>
                     </div>
-                    <input type="file" hidden class="port-upload" onchange="handlePortFile(this)">
+                    <a href="assets/files/resume.pdf" target="_blank" style="display: inline-block; padding: 8px 16px; background: var(--primary-accent); color: white; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 500; margin-top: 8px; transition: 0.3s;">下载简历 PDF →</a>
                 </div>
             </div>
         </div>
     </section>
 </main>
 
-<div class="admin-controls">
-    <div style="font-size: 12px; color: #86868b; font-weight: 500;">沉浸式简历管理</div>
-    <div class="text-controls">
-        <label for="edit-font-size">字体大小</label>
-        <input id="edit-font-size" type="number" min="10" max="48" value="16">
-        <button class="btn-action" onclick="applyFontSize()">应用</button>
-    </div>
-    <button class="btn-plus" onclick="addCard()">+ 增加此板块卡片</button>
-</div>
 
-<div id="status-toast">已同步存储</div>
 
 <script>
     lucide.createIcons();
@@ -445,19 +448,9 @@
                 updateNavActive(entry.target.getAttribute('id'));
             }
         });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.05 });
 
     document.querySelectorAll('section').forEach(section => observer.observe(section));
-
-    let dragSourceCard = null;
-    let currentEditableElement = null;
-
-    document.body.addEventListener('focusin', (event) => {
-        if (event.target.isContentEditable) {
-            currentEditableElement = event.target;
-            updateFontSizeInput(event.target);
-        }
-    });
 
     function updateNavActive(id) {
         navLinks.forEach(link => {
@@ -468,235 +461,6 @@
     function scrollToSection(id) {
         document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
     }
-
-    function getCurrentSection() {
-        const sections = document.querySelectorAll('section');
-        let current = sections[0];
-        let minDiff = Infinity;
-        const viewportCenter = window.innerHeight / 2;
-
-        sections.forEach(section => {
-            const rect = section.getBoundingClientRect();
-            const sectionCenter = rect.top + rect.height / 2;
-            const diff = Math.abs(viewportCenter - sectionCenter);
-            if (diff < minDiff) {
-                minDiff = diff;
-                current = section;
-            }
-        });
-        return current;
-    }
-
-    function addCard() {
-        const activeSection = getCurrentSection();
-        const container = activeSection.querySelector('.list-container');
-        if (!container) return showToast("当前位置不支持增加列表");
-
-        const newCard = document.createElement('div');
-        newCard.className = 'card';
-
-        if (activeSection.id === 'portfolio') {
-            newCard.className = 'card portfolio-card';
-            newCard.onclick = function() { triggerFileUpload(this); };
-            newCard.innerHTML = `
-                <div class="card-actions">
-                    <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                    <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                </div>
-                <i data-lucide="video" size="40" style="color:var(--primary-accent)"></i>
-                <div>
-                    <h4 contenteditable="true">新作品标题</h4>
-                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">点击上传附件</p>
-                </div>
-                <input type="file" hidden class="port-upload" onchange="handlePortFile(this)">
-            `;
-        } else {
-            newCard.innerHTML = `
-                <div class="card-actions">
-                    <span class="drag-handle" title="拖动调整顺序">⋮</span>
-                    <button class="btn-action btn-del" onclick="deleteCard(this)">删除</button>
-                </div>
-                <div class="exp-header">
-                    <div class="exp-title" contenteditable="true">新增项目/名称</div>
-                    <div class="exp-date" contenteditable="true">2024.xx - 2024.xx</div>
-                </div>
-                <div class="exp-sub" contenteditable="true">职位/角色</div>
-                <ul class="bullet-list" contenteditable="true">
-                    <li>输入具体的工作内容与量化成果...</li>
-                </ul>
-            `;
-        }
-
-        container.appendChild(newCard);
-        setupDraggableCards();
-        lucide.createIcons();
-        autoSave();
-        showToast("已添加新内容");
-    }
-
-    function processPhoto(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = document.getElementById('avatar-img');
-                img.src = e.target.result;
-                img.style.display = 'block';
-                document.getElementById('upload-hint').style.display = 'none';
-                autoSave();
-            };
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function triggerFileUpload(el) {
-        el.querySelector('.port-upload').click();
-    }
-
-    function handlePortFile(input) {
-        if (input.files && input.files[0]) {
-            input.parentElement.querySelector('h4').innerText = input.files[0].name;
-            autoSave();
-        }
-    }
-
-    function deleteCard(btn) {
-        if (confirm("确定删除此项内容吗？")) {
-            const card = btn.closest('.card');
-            card.remove();
-            autoSave();
-        }
-    }
-
-    function applyFontSize() {
-        const sizeInput = document.getElementById('edit-font-size');
-        const size = parseInt(sizeInput.value, 10);
-        if (!size || size < 10 || size > 48) return showToast("请输入 10-48 的字体大小");
-        const target = currentEditableElement || getCurrentSection().querySelector('.list-container');
-        if (!target) return showToast("请先选择一个可编辑文本区域");
-        target.style.fontSize = `${size}px`;
-        showToast(`已设置字体大小为 ${size}px`);
-        autoSave();
-    }
-
-    function updateFontSizeInput(el) {
-        const size = window.getComputedStyle(el).fontSize;
-        document.getElementById('edit-font-size').value = parseInt(size, 10);
-    }
-
-    function autoSave() {
-        const data = {
-            html: document.getElementById('main-content').innerHTML,
-            photo: document.getElementById('avatar-img').src
-        };
-        localStorage.setItem('felicia_final_v3', JSON.stringify(data));
-        showToast("已自动保存");
-    }
-
-    function showToast(msg) {
-        const toast = document.getElementById('status-toast');
-        toast.innerText = msg;
-        toast.style.opacity = "1";
-        setTimeout(() => toast.style.opacity = "0", 1500);
-    }
-
-    function setupDraggableCards() {
-        document.querySelectorAll('.card').forEach(card => {
-            const actions = card.querySelector('.card-actions');
-            if (!actions) return;
-            let handle = actions.querySelector('.drag-handle');
-            if (!handle) {
-                handle = document.createElement('span');
-                handle.className = 'drag-handle';
-                handle.title = '拖动调整顺序';
-                handle.textContent = '⋮';
-                actions.insertBefore(handle, actions.firstChild);
-            }
-            handle.draggable = true;
-            handle.removeEventListener('dragstart', handleDragStart);
-            handle.addEventListener('dragstart', handleDragStart);
-            handle.removeEventListener('dragend', handleDragEnd);
-            handle.addEventListener('dragend', handleDragEnd);
-        });
-
-        document.querySelectorAll('.list-container, .portfolio-grid').forEach(container => {
-            container.removeEventListener('dragover', handleDragOver);
-            container.removeEventListener('drop', handleDrop);
-            container.addEventListener('dragover', handleDragOver);
-            container.addEventListener('drop', handleDrop);
-        });
-    }
-
-    function handleDragStart(e) {
-        dragSourceCard = this.closest('.card');
-        if (!dragSourceCard) return;
-        dragSourceCard.classList.add('dragging');
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', 'dragcard');
-    }
-
-    function handleDragEnd() {
-        if (dragSourceCard) dragSourceCard.classList.remove('dragging');
-        dragSourceCard = null;
-    }
-
-    function handleDragOver(e) {
-        e.preventDefault();
-        this.classList.add('drag-over');
-        const dragging = dragSourceCard;
-        if (!dragging) return;
-        const afterElement = getDragAfterElement(this, e.clientY);
-        if (afterElement == null) {
-            this.appendChild(dragging);
-        } else {
-            this.insertBefore(dragging, afterElement);
-        }
-    }
-
-    function handleDrop(e) {
-        e.preventDefault();
-        this.classList.remove('drag-over');
-        if (dragSourceCard) {
-            dragSourceCard.classList.remove('dragging');
-            autoSave();
-        }
-    }
-
-    function getDragAfterElement(container, y) {
-        const draggableElements = [...container.querySelectorAll('.card:not(.dragging)')];
-        return draggableElements.reduce((closest, child) => {
-            const box = child.getBoundingClientRect();
-            const offset = y - box.top - box.height / 2;
-            if (offset < 0 && offset > closest.offset) {
-                return { offset, element: child };
-            } else {
-                return closest;
-            }
-        }, { offset: Number.NEGATIVE_INFINITY }).element;
-    }
-
-    document.getElementById('main-content').addEventListener('input', () => {
-        clearTimeout(window.saveTimer);
-        window.saveTimer = setTimeout(autoSave, 1000);
-    });
-
-    window.onload = () => {
-        const saved = localStorage.getItem('felicia_final_v3');
-        if (saved) {
-            const d = JSON.parse(saved);
-            document.getElementById('main-content').innerHTML = d.html;
-            if (d.photo && d.photo.length > 100) {
-                const img = document.getElementById('avatar-img');
-                img.src = d.photo;
-                img.style.display = 'block';
-                document.getElementById('upload-hint').style.display = 'none';
-            }
-            lucide.createIcons();
-            document.querySelectorAll('section').forEach(s => observer.observe(s));
-            setupDraggableCards();
-        } else {
-            setupDraggableCards();
-        }
-    };
 </script>
 </body>
 </html>
